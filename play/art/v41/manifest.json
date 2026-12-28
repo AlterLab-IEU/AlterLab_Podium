@@ -1,0 +1,537 @@
+{
+ "laurel": {
+  "file": "laurel.webp",
+  "w": 256,
+  "h": 256,
+  "use": "badge: a laurel won",
+  "alt": "A golden laurel wreath tied with a coral bow",
+  "alpha": true
+ },
+ "laurel@2x": {
+  "file": "laurel@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "badge: a laurel won",
+  "alt": "A golden laurel wreath tied with a coral bow",
+  "alpha": true,
+  "of": "laurel"
+ },
+ "lesson-accent": {
+  "file": "lesson-accent.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: a big accent",
+  "alt": "A gloved toy hand striking down hard with a baton, a coral starburst where it lands",
+  "alpha": true
+ },
+ "lesson-accent@2x": {
+  "file": "lesson-accent@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: a big accent",
+  "alt": "A gloved toy hand striking down hard with a baton, a coral starburst where it lands",
+  "alpha": true,
+  "of": "lesson-accent"
+ },
+ "lesson-beat": {
+  "file": "lesson-beat.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: the downbeat (drop and bounce)",
+  "alt": "A gloved toy hand with a baton at the bottom of a beat, a ball bouncing below it",
+  "alpha": true
+ },
+ "lesson-beat@2x": {
+  "file": "lesson-beat@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: the downbeat (drop and bounce)",
+  "alt": "A gloved toy hand with a baton at the bottom of a beat, a ball bouncing below it",
+  "alpha": true,
+  "of": "lesson-beat"
+ },
+ "lesson-bow": {
+  "file": "lesson-bow.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: the bow",
+  "alt": "The silver-haired conductor taking a deep bow, a hand on the heart",
+  "alpha": true
+ },
+ "lesson-bow@2x": {
+  "file": "lesson-bow@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: the bow",
+  "alt": "The silver-haired conductor taking a deep bow, a hand on the heart",
+  "alpha": true,
+  "of": "lesson-bow"
+ },
+ "lesson-cue": {
+  "file": "lesson-cue.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: a cue: point",
+  "alt": "A gloved toy hand pointing its index finger at a glowing coral ring",
+  "alpha": true
+ },
+ "lesson-cue@2x": {
+  "file": "lesson-cue@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: a cue: point",
+  "alt": "A gloved toy hand pointing its index finger at a glowing coral ring",
+  "alpha": true,
+  "of": "lesson-cue"
+ },
+ "lesson-cutoff": {
+  "file": "lesson-cutoff.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: the cut-off: a fist",
+  "alt": "A gloved toy hand closing into a fist as a puff of sparkles winks out",
+  "alpha": true
+ },
+ "lesson-cutoff@2x": {
+  "file": "lesson-cutoff@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: the cut-off: a fist",
+  "alt": "A gloved toy hand closing into a fist as a puff of sparkles winks out",
+  "alpha": true,
+  "of": "lesson-cutoff"
+ },
+ "lesson-handshake": {
+  "file": "lesson-handshake.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: the handshake with the concertmaster",
+  "alt": "Two gloved toy hands shaking hands, one cream, one mint",
+  "alpha": true
+ },
+ "lesson-handshake@2x": {
+  "file": "lesson-handshake@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: the handshake with the concertmaster",
+  "alt": "Two gloved toy hands shaking hands, one cream, one mint",
+  "alpha": true,
+  "of": "lesson-handshake"
+ },
+ "lesson-hold": {
+  "file": "lesson-hold.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: a fermata: the open palm held still",
+  "alt": "A gloved toy hand raised open and still under a fermata sign",
+  "alpha": true
+ },
+ "lesson-hold@2x": {
+  "file": "lesson-hold@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: a fermata: the open palm held still",
+  "alt": "A gloved toy hand raised open and still under a fermata sign",
+  "alpha": true,
+  "of": "lesson-hold"
+ },
+ "lesson-hush": {
+  "file": "lesson-hush.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: the hush: both hands raised",
+  "alt": "Two gloved toy hands raised, palms forward",
+  "alpha": true
+ },
+ "lesson-hush@2x": {
+  "file": "lesson-hush@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: the hush: both hands raised",
+  "alt": "Two gloved toy hands raised, palms forward",
+  "alpha": true,
+  "of": "lesson-hush"
+ },
+ "lesson-legato": {
+  "file": "lesson-legato.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: legato: glide",
+  "alt": "A gloved toy hand gliding a baton, a smooth mint ribbon flowing behind its tip",
+  "alpha": true
+ },
+ "lesson-legato@2x": {
+  "file": "lesson-legato@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: legato: glide",
+  "alt": "A gloved toy hand gliding a baton, a smooth mint ribbon flowing behind its tip",
+  "alpha": true,
+  "of": "lesson-legato"
+ },
+ "lesson-louder": {
+  "file": "lesson-louder.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: the free palm up: louder",
+  "alt": "A gloved toy hand palm up, lifting, golden notes rising and growing",
+  "alpha": true
+ },
+ "lesson-louder@2x": {
+  "file": "lesson-louder@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: the free palm up: louder",
+  "alt": "A gloved toy hand palm up, lifting, golden notes rising and growing",
+  "alpha": true,
+  "of": "lesson-louder"
+ },
+ "lesson-shh": {
+  "file": "lesson-shh.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: shh: the hush with the lips",
+  "alt": "The silver-haired conductor holding a finger to the lips, eyes closed",
+  "alpha": true
+ },
+ "lesson-shh@2x": {
+  "file": "lesson-shh@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: shh: the hush with the lips",
+  "alt": "The silver-haired conductor holding a finger to the lips, eyes closed",
+  "alpha": true,
+  "of": "lesson-shh"
+ },
+ "lesson-softer": {
+  "file": "lesson-softer.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: the free palm down: softer",
+  "alt": "A gloved toy hand palm down, pressing gently on a soft blue cloud",
+  "alpha": true
+ },
+ "lesson-softer@2x": {
+  "file": "lesson-softer@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: the free palm down: softer",
+  "alt": "A gloved toy hand palm down, pressing gently on a soft blue cloud",
+  "alpha": true,
+  "of": "lesson-softer"
+ },
+ "lesson-staccato": {
+  "file": "lesson-staccato.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: staccato: tap and stop",
+  "alt": "A gloved toy hand tapping a baton, three short golden beads below it",
+  "alpha": true
+ },
+ "lesson-staccato@2x": {
+  "file": "lesson-staccato@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: staccato: tap and stop",
+  "alt": "A gloved toy hand tapping a baton, three short golden beads below it",
+  "alpha": true,
+  "of": "lesson-staccato"
+ },
+ "lesson-steady": {
+  "file": "lesson-steady.webp",
+  "w": 256,
+  "h": 256,
+  "use": "tutorial picture: a steady beat (the metronome)",
+  "alt": "A wooden toy metronome, its pendulum mid-swing",
+  "alpha": true
+ },
+ "lesson-steady@2x": {
+  "file": "lesson-steady@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "tutorial picture: a steady beat (the metronome)",
+  "alt": "A wooden toy metronome, its pendulum mid-swing",
+  "alpha": true,
+  "of": "lesson-steady"
+ },
+ "setup-mouse": {
+  "file": "setup-mouse.webp",
+  "w": 256,
+  "h": 256,
+  "use": "setup picture: conducting with the mouse",
+  "alt": "A toy computer mouse with a little baton tucked under it",
+  "alpha": true
+ },
+ "setup-mouse@2x": {
+  "file": "setup-mouse@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "setup picture: conducting with the mouse",
+  "alt": "A toy computer mouse with a little baton tucked under it",
+  "alpha": true,
+  "of": "setup-mouse"
+ },
+ "setup-seated": {
+  "file": "setup-seated.webp",
+  "w": 256,
+  "h": 256,
+  "use": "setup picture: conducting seated",
+  "alt": "The silver-haired conductor seated at a desk with a laptop, hands raised",
+  "alpha": true
+ },
+ "setup-seated@2x": {
+  "file": "setup-seated@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "setup picture: conducting seated",
+  "alt": "The silver-haired conductor seated at a desk with a laptop, hands raised",
+  "alpha": true,
+  "of": "setup-seated"
+ },
+ "setup-stand": {
+  "file": "setup-stand.webp",
+  "w": 256,
+  "h": 256,
+  "use": "setup picture: where to stand",
+  "alt": "The silver-haired conductor standing back from a laptop and its webcam, both hands raised",
+  "alpha": true
+ },
+ "setup-stand@2x": {
+  "file": "setup-stand@2x.webp",
+  "w": 512,
+  "h": 512,
+  "use": "setup picture: where to stand",
+  "alt": "The silver-haired conductor standing back from a laptop and its webcam, both hands raised",
+  "alpha": true,
+  "of": "setup-stand"
+ },
+ "stamp": {
+  "file": "stamp.webp",
+  "w": 128,
+  "h": 128,
+  "use": "badge: a lesson step done",
+  "alt": "A coral wax seal with a tick",
+  "alpha": true
+ },
+ "stamp@2x": {
+  "file": "stamp@2x.webp",
+  "w": 256,
+  "h": 256,
+  "use": "badge: a lesson step done",
+  "alt": "A coral wax seal with a tick",
+  "alpha": true,
+  "of": "stamp"
+ },
+ "title": {
+  "file": "title.webp",
+  "w": 1920,
+  "h": 1080,
+  "use": "menu title art (16:9): the band lit on stage at the right, a calm dark curtain on the left third for the menu",
+  "alt": "The game’s toy orchestra on the lit stage of the Grand Hall under the organ, the silver-haired conductor on a red podium with both hands raised",
+  "alpha": false,
+  "focus": [
+   0.62,
+   0.55
+  ]
+ },
+ "title@2x": {
+  "file": "title@2x.webp",
+  "w": 2720,
+  "h": 1530,
+  "use": "menu title art (16:9): the band lit on stage at the right, a calm dark curtain on the left third for the menu",
+  "alt": "The game’s toy orchestra on the lit stage of the Grand Hall under the organ, the silver-haired conductor on a red podium with both hands raised",
+  "alpha": false,
+  "focus": [
+   0.62,
+   0.55
+  ],
+  "of": "title"
+ },
+ "title-portrait": {
+  "file": "title-portrait.webp",
+  "w": 1080,
+  "h": 1920,
+  "use": "menu title art for phones (9:16): the band lit in the upper half, the lower ~40 % the dark, quiet house",
+  "alt": "The game’s toy orchestra on the lit stage of the Grand Hall under the organ, the silver-haired conductor on a red podium with both hands raised",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.3
+  ]
+ },
+ "venue-cathedral": {
+  "file": "venue-cathedral.webp",
+  "w": 600,
+  "h": 400,
+  "use": "menu venue card (3:2): The Cathedral",
+  "alt": "A stone cathedral by candlelight, stained glass either side, a toy orchestra and choir before a silver-haired conductor",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "venue-cathedral@2x": {
+  "file": "venue-cathedral@2x.webp",
+  "w": 1200,
+  "h": 800,
+  "use": "menu venue card (3:2): The Cathedral",
+  "alt": "A stone cathedral by candlelight, stained glass either side, a toy orchestra and choir before a silver-haired conductor",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "of": "venue-cathedral"
+ },
+ "venue-grand": {
+  "file": "venue-grand.webp",
+  "w": 600,
+  "h": 400,
+  "use": "menu venue card (3:2): The Grand Hall",
+  "alt": "A grand concert hall with its gilt organ, the full toy orchestra playing for a silver-haired conductor",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.55
+  ]
+ },
+ "venue-grand@2x": {
+  "file": "venue-grand@2x.webp",
+  "w": 1200,
+  "h": 800,
+  "use": "menu venue card (3:2): The Grand Hall",
+  "alt": "A grand concert hall with its gilt organ, the full toy orchestra playing for a silver-haired conductor",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "of": "venue-grand"
+ },
+ "venue-opera": {
+  "file": "venue-opera.webp",
+  "w": 600,
+  "h": 400,
+  "use": "menu venue card (3:2): The Opera House",
+  "alt": "An opera house in dark red velvet, the toy orchestra round a gold-edged rug and the conductor on the podium",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.55
+  ]
+ },
+ "venue-opera@2x": {
+  "file": "venue-opera@2x.webp",
+  "w": 1200,
+  "h": 800,
+  "use": "menu venue card (3:2): The Opera House",
+  "alt": "An opera house in dark red velvet, the toy orchestra round a gold-edged rug and the conductor on the podium",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "of": "venue-opera"
+ },
+ "venue-palace": {
+  "file": "venue-palace.webp",
+  "w": 600,
+  "h": 400,
+  "use": "menu venue card (3:2): The Palace Ballroom",
+  "alt": "A palace ballroom under two chandeliers, a grand piano and a toy chamber orchestra",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "venue-palace@2x": {
+  "file": "venue-palace@2x.webp",
+  "w": 1200,
+  "h": 800,
+  "use": "menu venue card (3:2): The Palace Ballroom",
+  "alt": "A palace ballroom under two chandeliers, a grand piano and a toy chamber orchestra",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.6
+  ],
+  "of": "venue-palace"
+ },
+ "venue-pavilion": {
+  "file": "venue-pavilion.webp",
+  "w": 600,
+  "h": 400,
+  "use": "menu venue card (3:2): The Summer Pavilion",
+  "alt": "A garden pavilion on a starry night, paper lanterns over a toy string orchestra",
+  "alpha": false,
+  "focus": [
+   0.6,
+   0.55
+  ]
+ },
+ "venue-pavilion@2x": {
+  "file": "venue-pavilion@2x.webp",
+  "w": 1200,
+  "h": 800,
+  "use": "menu venue card (3:2): The Summer Pavilion",
+  "alt": "A garden pavilion on a starry night, paper lanterns over a toy string orchestra",
+  "alpha": false,
+  "focus": [
+   0.6,
+   0.55
+  ],
+  "of": "venue-pavilion"
+ },
+ "venue-rehearsal": {
+  "file": "venue-rehearsal.webp",
+  "w": 600,
+  "h": 400,
+  "use": "menu venue card (3:2): The Rehearsal Room",
+  "alt": "A blue rehearsal room by day with noticeboards and tall windows, toy string players and their conductor",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.62
+  ]
+ },
+ "venue-rehearsal@2x": {
+  "file": "venue-rehearsal@2x.webp",
+  "w": 1200,
+  "h": 800,
+  "use": "menu venue card (3:2): The Rehearsal Room",
+  "alt": "A blue rehearsal room by day with noticeboards and tall windows, toy string players and their conductor",
+  "alpha": false,
+  "focus": [
+   0.5,
+   0.62
+  ],
+  "of": "venue-rehearsal"
+ },
+ "venue-village": {
+  "file": "venue-village.webp",
+  "w": 600,
+  "h": 400,
+  "use": "menu venue card (3:2): The Village Hall",
+  "alt": "A village hall with bunting and painted hills, toy string players and their conductor",
+  "alpha": false,
+  "focus": [
+   0.45,
+   0.6
+  ]
+ },
+ "venue-village@2x": {
+  "file": "venue-village@2x.webp",
+  "w": 1200,
+  "h": 800,
+  "use": "menu venue card (3:2): The Village Hall",
+  "alt": "A village hall with bunting and painted hills, toy string players and their conductor",
+  "alpha": false,
+  "focus": [
+   0.45,
+   0.6
+  ],
+  "of": "venue-village"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "name": "Podium — conduct with your hands",
+ "short_name": "Podium",
+ "description": "Conduct a toy orchestra with your hands: webcam hand tracking, a season of concerts.",
+ "id": "/AlterLab_Podium/play/",
+ "start_url": "/AlterLab_Podium/play/",
+ "scope": "/AlterLab_Podium/play/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#1d1420",
+ "theme_color": "#1d1420",
+ "lang": "en",
+ "version": "0.63.0",
+ "icons": [
+  {
+   "src": "/AlterLab_Podium/play/icons/podium-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/AlterLab_Podium/play/icons/podium-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/AlterLab_Podium/play/icons/podium-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "bravo": [
+  "bravo-00.mp3",
+  "bravo-01.mp3",
+  "bravo-02.mp3",
+  "bravo-03.mp3",
+  "bravo-04.mp3",
+  "bravo-05.mp3",
+  "bravo-06.mp3",
+  "bravo-07.mp3",
+  "bravo-08.mp3",
+  "bravo-09.mp3",
+  "bravo-10.mp3",
+  "bravo-11.mp3",
+  "bravo-12.mp3",
+  "bravo-13.mp3",
+  "bravo-14.mp3",
+  "bravo-15.mp3",
+  "bravo-16.mp3",
+  "bravo-17.mp3",
+  "bravo-18.mp3",
+  "bravo-19.mp3"
+ ],
+ "encore": [
+  "encore-00.mp3",
+  "encore-01.mp3",
+  "encore-02.mp3",
+  "encore-03.mp3",
+  "encore-04.mp3"
+ ],
+ "boo": [
+  "boo-00.mp3",
+  "boo-01.mp3",
+  "boo-02.mp3",
+  "boo-03.mp3",
+  "boo-04.mp3",
+  "boo-05.mp3",
+  "boo-06.mp3"
+ ]
+}

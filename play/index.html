@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Podium — conduct with your hands</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233d2a33'/%3E%3Ccircle cx='24' cy='42' r='10' fill='%23FFB84D'/%3E%3Cpath d='M30 40 L54 10' stroke='%23FFF6E8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <!-- v50 (P4): the typefaces are the game's own (src/ui/fonts.css, scripts/tools/v50-fonts.mjs; SIL OFL 1.1) — they
+         came from Google Fonts at every load. (The web manifest, its icons and the theme colour are put in by the
+         build's plugin, scripts/tools/v50-pwa.mjs, under the build's base path.) -->
+    <!-- v47: the menu's own sheet, linked as well as imported by menu.ts, so the start page is styled even when a
+         module fails to load (the owner saw the menu as raw HTML once). In the build it's the same module: one copy. -->
+    <!-- v47: critical styles — a dark house, never a white page, while the sheets and the scripts load; and the card
+         that says so if the game couldn't start (the script below shows it on an error before the game is up) -->
+    <style>
+      html, body { margin: 0; height: 100%; background: #1d1420; color: #fff6e8; }
+      #boot-early {
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px;
+        background: radial-gradient(ellipse at 50% 40%, rgba(29, 20, 32, .7), #120c10 80%);
+        font: 600 16px/1.5 "Nunito", system-ui, sans-serif;
+      }
+      #boot-early[hidden] { display: none; }
+      #boot-early .bf-card {
+        max-width: 460px; padding: 26px 30px 24px; border-radius: 30px; text-align: center; color: #4b3640;
+        background: #fff8ec; border: 3px solid #fff; box-shadow: 0 24px 64px rgba(20, 8, 16, .5);
+      }
+      #boot-early .bf-k { font: 700 10.5px/1 "Fredoka", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #a14f37; }
+      #boot-early h2 { margin: 8px 0 6px; font: 600 28px/1.15 "Fredoka", system-ui, sans-serif; color: #2b1d24; text-transform: none; letter-spacing: -.01em; }
+      #boot-early p { margin: 0 0 6px; }
+      #boot-early code { display: block; margin: 10px 0 0; padding: 8px 10px; border-radius: 12px; background: #efe4da; color: #735e68; font: 500 12px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; }
+      #boot-early button {
+        margin-top: 16px; padding: 11px 24px; border: 0; border-radius: 999px; cursor: pointer;
+        font: 700 15px/1 "Fredoka", system-ui, sans-serif; color: #3b2206; background: #ffb84d; box-shadow: 0 4px 0 #d9822a;
+      }
+      #boot-early button:focus-visible { outline: 3px solid #1f6fae; outline-offset: 2px; }
+    </style>
+    <script>
+      // v47: if a script fails before the game is up (window.podium is set at the end of main.ts), say so on a styled
+      // card with a Reload — instead of leaving a menu whose buttons do nothing. Image and sound load errors don't count.
+      (function () {
+        var shown = false;
+        function fail(msg) {
+          if (shown || window.podium || document.getElementById("boot-fail")) return;
+          shown = true;
+          var show = function () {
+            var el = document.getElementById("boot-early");
+            if (!el) return;
+            var c = el.querySelector("code");
+            if (c) c.textContent = String(msg || "a script didn't load").slice(0, 300);
+            el.hidden = false;
+            var m = document.getElementById("menu");
+            if (m) m.setAttribute("inert", "");
+            var b = el.querySelector("button");
+            if (b) b.focus();
+          };
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show); else show();
+        }
+        // (once src/core/boot.ts runs — the first of the game's modules — its own card takes over: this one is for a
+        // module that fails to load or link, when none of the game's code ever runs)
+        var watched = function () { try { return performance.getEntriesByName("podium:boot-start").length > 0; } catch (x) { return false; } };
+        window.addEventListener("error", function (e) {
+          var t = e.target;
+          if (t && t !== window && t.tagName !== "SCRIPT") return;
+          if ((!t || t === window) && watched()) return;
+          fail(e.message || (t && t.src ? "couldn't load " + t.src : ""));
+        }, true);
+        window.addEventListener("unhandledrejection", function (e) {
+          var r = e.reason;
+          if (r && /module|import/i.test(String(r.message || r))) fail(r.message || r);
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="/AlterLab_Podium/play/assets/index-IMGD_FI3.js"></script>
+    <link rel="modulepreload" crossorigin href="/AlterLab_Podium/play/assets/build-DYiHVkxl.js">
+    <link rel="modulepreload" crossorigin href="/AlterLab_Podium/play/assets/three-CD1197sG.js">
+    <link rel="stylesheet" crossorigin href="/AlterLab_Podium/play/assets/index-BPC8MMJM.css">
+    <link rel="manifest" href="/AlterLab_Podium/play/manifest.webmanifest">
+    <meta name="theme-color" content="#1d1420">
+    <link rel="apple-touch-icon" href="/AlterLab_Podium/play/icons/podium-180.png">
+    <meta name="description" content="Conduct a toy orchestra with your hands. Your webcam follows them and the band plays at the tempo you beat. No webcam? The mouse is a baton too.">
+    <meta property="og:title" content="Podium: conduct a toy orchestra with your hands">
+    <meta property="og:description" content="Conduct a toy orchestra with your hands. Your webcam follows them and the band plays at the tempo you beat. No webcam? The mouse is a baton too.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alterlab-ieu.github.io/AlterLab_Podium/play/">
+    <meta property="og:image" content="https://alterlab-ieu.github.io/AlterLab_Podium/shots/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://alterlab-ieu.github.io/AlterLab_Podium/play/">
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+      <section class="card piece">
+        <button id="hud-pause" type="button" aria-label="Pause" aria-keyshortcuts="P" title="Pause (P)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="composer" id="hud-composer"></div>
+        <div class="work" id="hud-work"></div>
+        <div class="movement" id="hud-movement"></div>
+        <!-- v52 (look, tempo once): the bar and the written dynamic; the tempo is the beat card's alone -->
+        <div class="readout">
+          <div class="cell"><span class="k">bar</span><span class="v" id="hud-bar">1</span></div>
+          <div class="cell dyn"><span class="v" id="hud-dyn">mf</span></div>
+        </div>
+        <!-- v42 (prototype: Lead · Orchestra keeps time): who keeps the time — hud.leadState; hidden in Every beat -->
+        <div class="lead-chip hidden" id="hud-lead"><svg class="lc-f" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 12.5 3.5" /><circle cx="3.2" cy="12.8" r="1.7" /></svg><svg class="lc-k" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 14.2 6.6 2.4h2.8l2 11.8z" /><path d="M8 11.2 11.3 5.6" /></svg><span id="hud-lead-t"></span></div>
+        <div class="beats" id="hud-beats"></div>
+        <div class="meter"><div class="fill" id="hud-meter"></div></div>
+      </section>
+      <section class="card house hidden" id="house" data-zone="good">
+        <div class="house-top"><span class="k">The house</span><b id="house-word">Warm</b></div>
+        <div class="house-meter"><i class="hm-fill" id="house-fill"></i><i class="hm-mark" id="house-mark"></i></div>
+        <ol class="goals" id="house-goals"></ol>
+        <div class="house-chips" id="house-chips"></div>
+      </section>
+      </div>
+
+      <section class="pip" id="pip">
+        <canvas id="pip-canvas" width="320" height="180"></canvas>
+        <div class="pip-label" id="pip-label">webcam</div>
+      </section>
+
+      <div class="hint" id="hud-hint"></div>
+      <div class="chips" id="hud-chips"></div>
+      <div class="progress"><div class="bar" id="hud-progress"></div></div>
+      <div class="strip" id="hud-strip"></div>
+    </div>
+
+    <!-- v41 (MENU): a title moment, then a journey. The key art and the name; tonight's concert as a ticket
+         with the baton hands that start it; the season as postcards of its venues, each opening to its
+         concerts; free play by level and composer. src/ui/menu.ts builds the panes; menu.css styles them. -->
+    <!-- v62: data-boot until the game has loaded (main.ts's last lines take it off): the buttons stood there for seconds, dead -->
+    <div id="menu" class="overlay" data-view="title" data-boot>
+      <div class="menu-art" aria-hidden="true">
+        <div class="ma-key" id="menu-art-key"></div>
+        <div class="ma-venue" id="menu-art-venue"></div>
+        <div class="ma-light"></div>
+        <div class="ma-shade"></div>
+      </div>
+      <main class="menu-wrap" aria-labelledby="menu-h1">
+        <header class="menu-head">
+          <div class="brand">
+            <div class="logo" aria-hidden="true">
+              <svg viewBox="0 0 64 64" focusable="false">
+                <path d="M16 26C18 15 27 9 37 10" fill="none" stroke="#F5C579" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>
+                <path d="M22 27C24 20 29 16 35 16" fill="none" stroke="#F5C579" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+                <path d="M29 38 48 13" stroke="#FFF6E8" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="48" cy="13" r="2.6" fill="#FFF6E8"/>
+                <path d="M18 34c2-2 5-1 6 1l2 3 4-5c2-2 6 0 5 3l-2 7c-1 4-5 6-9 5l-5-2c-3-1-5-4-4-7l1-3c0-2 1-3 2-2Z" fill="#F5B95F"/>
+                <path d="m20 37 4 4" fill="none" stroke="#FFE0AA" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M15 53h30M20 57h20" stroke="#F5C579" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="brand-t">
+              <h1 id="menu-h1">Podium</h1>
+              <p class="tag">Conduct a toy orchestra with your hands and a webcam.</p>
+            </div>
+          </div>
+          <div class="tabs" id="menu-tabs" role="tablist" aria-label="The programme" data-rove="h">
+            <button class="tab" id="menu-tab-title" data-view="title" role="tab" aria-controls="menu-home">Tonight</button>
+            <button class="tab" id="menu-tab-season" data-tab="season" role="tab" aria-controls="menu-season">The season <em id="menu-laurels"></em></button>
+            <button class="tab" id="menu-tab-free" data-tab="free" role="tab" aria-controls="menu-free">Free play</button>
+          </div>
+        </header>
+
+        <div class="menu-card">
+          <div class="menu-body">
+            <section class="menu-pane" id="menu-home" role="tabpanel" aria-labelledby="menu-tab-title"><p class="boot-line" role="status">Setting the stage<i>.</i><i>.</i><i>.</i><small>The first time takes a few seconds.</small></p></section>
+            <section class="menu-pane hidden" id="menu-season" role="tabpanel" aria-labelledby="menu-tab-season"></section>
+            <section class="menu-pane hidden" id="menu-free" role="tabpanel" aria-labelledby="menu-tab-free">
+              <div class="free-filters" id="menu-filters"></div>
+              <div class="halls" id="menu-halls"></div>
+              <div class="pieces" id="menu-pieces"></div>
+              <label class="drop" id="menu-drop">
+                <input type="file" accept=".mid,.midi,audio/midi" id="menu-file" class="sr" />
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v15M9.5 13.5 16 20l6.5-6.5M6 23v3h20v-3" /></svg>
+                <span><b>Your own score</b> Drop an orchestral MIDI file here, or choose one</span>
+              </label>
+            </section>
+          </div>
+
+          <footer class="menu-foot">
+            <div class="foot-row">
+              <p class="tonight" id="menu-tonight" aria-live="polite"></p>
+              <h2 class="foot-k" id="menu-hands-h">Conduct with your</h2>
+              <p class="foot-sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5zM11 5.5c1 .8 1 4.2 0 5M12.8 3.8c2 1.8 2 6.6 0 8.4" /></svg>Speakers or headphones on</p>
+              <div class="hands compact" id="menu-hands" role="group" aria-labelledby="menu-hands-h">
+                <button class="hand-btn" data-side="Left" aria-describedby="menu-tonight">
+                  <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2080%2080'%3e%3cdefs%3e%3clinearGradient%20id='kid'%20x2='.5'%20y2='1'%3e%3cstop%20stop-color='%23fffef4'/%3e%3cstop%20offset='.6'%20stop-color='%23ffedc7'/%3e%3cstop%20offset='1'%20stop-color='%23dda877'/%3e%3c/linearGradient%3e%3clinearGradient%20id='coat'%20x2='.7'%20y2='.5'%3e%3cstop%20stop-color='%23824353'/%3e%3cstop%20offset='1'%20stop-color='%233b233b'/%3e%3c/linearGradient%3e%3c/defs%3e%3cg%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M5%2031Q14%207%2042%207M15%2028Q24%2014%2037%2014'%20stroke='%23e59932'%20stroke-width='3.5'%20fill='none'/%3e%3cpath%20fill='%23532939'%20d='M29%2049%2068%204Q72%202%2072%207L35%2055Z'/%3e%3cpath%20stroke='%23d99436'%20stroke-width='4'%20d='M42%2039%2049%2031'/%3e%3ccircle%20cx='70'%20cy='6'%20r='5'%20fill='%23e75b40'/%3e%3ccircle%20cx='69'%20cy='4.5'%20r='1.5'%20fill='%23fff0c8'/%3e%3cpath%20d='M14%2059%2038%2056%2038%2076%207%2076Z'%20fill='url(%23coat)'%20stroke='%23432839'%20stroke-width='3'/%3e%3cg%20fill='url(%23kid)'%20stroke='%23764034'%20stroke-width='3'%3e%3cpath%20d='M18%2055C14%2046%2011%2041%2015%2034Q19%2029%2023%2035L27%2039%2034%2027Q40%2020%2046%2026L59%2039Q66%2047%2055%2053L38%2065Z'/%3e%3cpath%20d='M18%2049%2039%2061Q43%2063%2040%2068L37%2072Q35%2075%2031%2073L10%2060Q7%2058%2010%2054L13%2050Q15%2047%2018%2049Z'/%3e%3cpath%20d='M54%2034Q50%2029%2046%2033L38%2042Q34%2048%2041%2051Q45%2052%2049%2047L55%2040Q57%2037%2054%2034Z'/%3e%3cpath%20d='M60%2041Q56%2037%2052%2041L46%2048Q42%2053%2048%2056Q52%2058%2055%2054L61%2047Q63%2044%2060%2041Z'/%3e%3cpath%20d='M15%2040Q16%2032%2024%2033L36%2035Q45%2038%2039%2045Q37%2048%2028%2045'/%3e%3c/g%3e%3ccircle%20cx='31'%20cy='65'%20r='3'%20fill='%23d48326'/%3e%3ccircle%20cx='30'%20cy='64'%20r='1.2'%20fill='%23fff7cd'/%3e%3c/g%3e%3c/svg%3e" alt="" class="flip" />
+                  <span class="k side-k">Left hand</span><span class="k go-k">Take the podium</span>
+                </button>
+                <button class="hand-btn" data-side="Right" aria-describedby="menu-tonight">
+                  <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2080%2080'%3e%3cdefs%3e%3clinearGradient%20id='kid'%20x2='.5'%20y2='1'%3e%3cstop%20stop-color='%23fffef4'/%3e%3cstop%20offset='.6'%20stop-color='%23ffedc7'/%3e%3cstop%20offset='1'%20stop-color='%23dda877'/%3e%3c/linearGradient%3e%3clinearGradient%20id='coat'%20x2='.7'%20y2='.5'%3e%3cstop%20stop-color='%23824353'/%3e%3cstop%20offset='1'%20stop-color='%233b233b'/%3e%3c/linearGradient%3e%3c/defs%3e%3cg%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M5%2031Q14%207%2042%207M15%2028Q24%2014%2037%2014'%20stroke='%23e59932'%20stroke-width='3.5'%20fill='none'/%3e%3cpath%20fill='%23532939'%20d='M29%2049%2068%204Q72%202%2072%207L35%2055Z'/%3e%3cpath%20stroke='%23d99436'%20stroke-width='4'%20d='M42%2039%2049%2031'/%3e%3ccircle%20cx='70'%20cy='6'%20r='5'%20fill='%23e75b40'/%3e%3ccircle%20cx='69'%20cy='4.5'%20r='1.5'%20fill='%23fff0c8'/%3e%3cpath%20d='M14%2059%2038%2056%2038%2076%207%2076Z'%20fill='url(%23coat)'%20stroke='%23432839'%20stroke-width='3'/%3e%3cg%20fill='url(%23kid)'%20stroke='%23764034'%20stroke-width='3'%3e%3cpath%20d='M18%2055C14%2046%2011%2041%2015%2034Q19%2029%2023%2035L27%2039%2034%2027Q40%2020%2046%2026L59%2039Q66%2047%2055%2053L38%2065Z'/%3e%3cpath%20d='M18%2049%2039%2061Q43%2063%2040%2068L37%2072Q35%2075%2031%2073L10%2060Q7%2058%2010%2054L13%2050Q15%2047%2018%2049Z'/%3e%3cpath%20d='M54%2034Q50%2029%2046%2033L38%2042Q34%2048%2041%2051Q45%2052%2049%2047L55%2040Q57%2037%2054%2034Z'/%3e%3cpath%20d='M60%2041Q56%2037%2052%2041L46%2048Q42%2053%2048%2056Q52%2058%2055%2054L61%2047Q63%2044%2060%2041Z'/%3e%3cpath%20d='M15%2040Q16%2032%2024%2033L36%2035Q45%2038%2039%2045Q37%2048%2028%2045'/%3e%3c/g%3e%3ccircle%20cx='31'%20cy='65'%20r='3'%20fill='%23d48326'/%3e%3ccircle%20cx='30'%20cy='64'%20r='1.2'%20fill='%23fff7cd'/%3e%3c/g%3e%3c/svg%3e" alt="" />
+                  <span class="k side-k">Right hand</span><span class="k go-k">Take the podium</span>
+                </button>
+              </div>
+              <!-- v42 (prototype, to A/B): how you lead — Every beat (they follow each beat, v41's) or the orchestra keeps
+                   time. Native radios (Tab reaches the chosen one, the arrows choose), saved with saveLead; menu.ts
+                   wires them and writes the line under them -->
+              <!-- v50: the lab kit's (?dev=1, src/core/build.ts) -->
+              <div class="lead dev-only" id="menu-lead">
+                <div class="lead-group" role="radiogroup" aria-labelledby="menu-lead-k" aria-describedby="menu-lead-line">
+                  <span class="lead-k" id="menu-lead-k">Lead</span>
+                  <span class="lead-opts">
+                    <label class="lead-opt"><input type="radio" name="podium-lead" id="menu-lead-beat" value="beat" checked /><span>Every beat</span></label>
+                    <label class="lead-opt"><input type="radio" name="podium-lead" id="menu-lead-ensemble" value="ensemble" /><span>Orchestra keeps time</span></label>
+                  </span>
+                </div>
+                <p class="lead-line" id="menu-lead-line">Every beat: they follow each beat, and wait when you stop</p>
+              </div>
+              <!-- v53 (ux): once a hand has conducted, the start is one button ("Take the podium", the hand remembered:
+                   menu.ts and menu.css) and this line says which hand, with a way to switch; the mouse stays beside it -->
+              <p class="foot-mouse"><span class="hand-line" id="menu-hand-line"><span class="hand-now" id="menu-hand-now"></span><button class="link" id="menu-hand-switch" type="button" data-key="act:hand"></button></span><button class="link" id="menu-mouse" aria-describedby="menu-tonight"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3clinearGradient%20id='case'%20x2='.3'%20y2='1'%3e%3cstop%20stop-color='%23fff8dc'/%3e%3cstop%20offset='1'%20stop-color='%23ffa735'/%3e%3c/linearGradient%3e%3c/defs%3e%3cg%20fill='none'%20stroke='%23502c38'%20stroke-width='4'%20stroke-linecap='round'%3e%3cpath%20d='M38%2017Q39%203%2052%206L59%207'/%3e%3cg%20transform='rotate(21%2032%2036)'%3e%3crect%20x='13'%20y='12'%20width='38'%20height='48'%20rx='18'%20fill='url(%23case)'/%3e%3cpath%20d='M14%2031H50M32%2014V29'/%3e%3crect%20x='29'%20y='20'%20width='6'%20height='14'%20rx='3'%20fill='%23e76642'%20stroke-width='3'/%3e%3c/g%3e%3cpath%20stroke='%23df6c39'%20d='M10%2018%205%2016M18%2010%2015%205'/%3e%3c/g%3e%3c/svg%3e" alt="" />Use the mouse</button></p>
+            </div>
+            <div class="loading hidden" id="menu-loading">
+              <div class="lbar"><div id="menu-lbar"></div></div>
+              <div class="lmsg" id="menu-lmsg">tuning…</div>
+            </div>
+          </footer>
+        </div>
+      </main>
+      <!-- v53 (ux): the phone's free-play Filters sheet (menu.ts fills it): outside the card, whose entrance animation
+           would make it the sheet's frame instead of the screen -->
+      <div class="mf-host" id="menu-sheet-host"></div>
+    </div>
+
+    <div id="setup" class="overlay hidden" data-step="camera" role="dialog" aria-modal="true" aria-labelledby="setup-title" aria-describedby="setup-sub">
+      <div class="setup-card" tabindex="-1">
+        <ol class="setup-steps" aria-label="Before the downbeat">
+          <li data-k="camera"><i>1</i><span>Camera</span></li>
+          <li data-k="find"><i>2</i><span>Your hands</span></li>
+          <li data-k="practice"><i>3</i><span>Three beats</span></li>
+        </ol>
+        <div class="setup-head">
+          <img class="setup-art hidden" id="setup-art" alt="" />
+          <div class="setup-words">
+            <div class="setup-title" id="setup-title">Starting the camera</div>
+            <p class="setup-sub" id="setup-sub"></p>
+          </div>
+        </div>
+        <!-- (v41 review: a screen reader hears each step once, here — the status under the picture changes with
+             every frame of tracking and every percent of the load, and is no live region) -->
+        <p class="sr" id="setup-say" role="status" aria-live="polite"></p>
+        <div class="setup-view">
+          <canvas id="setup-canvas" width="960" height="540" aria-label="What the camera sees"></canvas>
+          <div class="setup-status" id="setup-status"></div>
+          <button class="setup-fix hidden" id="setup-fix">Baton on the wrong hand? Swap left and right</button>
+          <div class="setup-fps hidden" id="setup-fps"></div>
+          <button type="button" class="setup-fix hidden" id="setup-low">Computer busy? Switch to Low graphics (the page reloads)</button>
+          <div class="setup-pips hidden" id="setup-pips" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
+          <div class="setup-error hidden" id="setup-error" role="alert">
+            <img class="setup-error-art hidden" id="setup-error-art" alt="" />
+            <b id="setup-error-title">No camera found</b>
+            <p id="setup-error-text"></p>
+            <div class="setup-error-btns">
+              <button class="go small" id="setup-error-mouse">Use the mouse</button>
+              <button class="go small ghost" id="setup-retry">Try again</button>
+            </div>
+          </div>
+        </div>
+        <div class="setup-foot">
+          <div class="setup-load">
+            <div class="lbar"><div id="setup-lbar"></div></div>
+            <span id="setup-lmsg">tuning the orchestra…</span>
+          </div>
+          <div class="setup-actions">
+            <button type="button" class="link a4-seated" id="setup-seated" aria-pressed="false" title="Sitting down: smaller strokes are expected, and the framing is for sitting">I'm seated</button>
+            <button type="button" class="link a4-seated" id="setup-eyes" aria-pressed="false" title="Podium reads your face too, on this computer: a look cues a section, a shh hushes, a nod can beat. Off unless you choose it">Cue with my eyes too</button>
+            <button class="link hidden" id="setup-skip">Skip practice</button>
+            <button class="link" id="setup-flip" title="For cameras that already send a mirror image">Swap left and right</button>
+            <button class="link" id="setup-mouse">Use the mouse instead</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="help" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="help-card" tabindex="-1">
+        <div class="help-head">
+          <div>
+            <h2 id="help-title">How to conduct</h2>
+            <p>Press <kbd>H</kbd> any time (a night under way waits, paused) · <kbd>Esc</kbd> closes this</p>
+          </div>
+          <button class="help-x" id="help-x" aria-label="Close the help">✕</button>
+        </div>
+        <ul class="help-start" aria-label="Start here">
+          <li><img src="/AlterLab_Podium/play/art/guide-baton.png" alt="" /><div><b>Beat</b><span>Bounce your baton hand: each bounce is a beat. They follow your speed, and wait when you stop.</span></div></li>
+          <li><img src="/AlterLab_Podium/play/art/guide-up.png" alt="" /><div><b>Shape</b><span>Raise your free palm for louder, lower it for softer: it stays where you leave it. (With the mouse: bigger or smaller flicks, or <kbd>↑</kbd> <kbd>↓</kbd>.)</span></div></li>
+          <li><img src="/AlterLab_Podium/play/art/guide-point.png" alt="" /><div><b>Cue</b><span>Point at a section (or press its number) just before it comes in.</span></div></li>
+        </ul>
+        <div class="cols">
+          <div>
+            <h3>Baton hand</h3>
+            <ul>
+              <li><b>Beat down, bounce up</b>: each bounce is one beat. Faster or slower beats set the tempo: a phrase's first beats set yours (the needle on the beat card: green is keeping it)</li>
+              <li><b>Loudness</b> is your free palm's (below), not the size of your beats; with the mouse, bigger flicks play louder</li>
+              <li><b>Stop beating</b>: they play on a beat or two (a beat the camera missed doesn't stop them), then wait for you</li>
+              <li><b>Lead</b> (in Settings, the ⚙ on the menu): <i>Every beat</i>, as here, or <i>Orchestra keeps time</i>: they play on at your tempo; beat to lead a change, rest while they keep time</li>
+              <li><b>A fermata</b> (𝄐): beat into it and keep still; they hold the chord as long as you do. A beat carries on</li>
+              <li><b>An accent</b> (&gt;): one beat clearly bigger than the ones before</li>
+              <li><b>Style</b>: <i>legato</i> glide in round strokes; <i>staccato</i> small taps that stop dead; <i>marcato</i> heavy strikes. The band plays the way you move. With the keys: hold <kbd>Space</kbd> down through the beat to glide; where staccato is asked, <kbd>↓</kbd> and light taps</li>
+              <li><b>rit.</b> let each beat come a little later; <b>a tempo</b> back to speed</li>
+              <li>The <b>your beat</b> card by your baton hand draws the bar's pattern with a ball riding it at the score's tempo (the band follows you, the ball doesn't: it shows the written tempo), the beat the music is on lit; under it the score's tempo and the needle: yours against the tempo you set, "vs the score" until a phrase's first beats set it (or the band remembers last night's); it pulses <i>beat!</i> when the band waits for you</li>
+            </ul>
+            <h3>Free hand</h3>
+            <ul>
+              <li><b>Open palm</b>: the volume — raise it for louder, lower it for softer; curl it or drop it and the level stays where you left it</li>
+              <li><b>Cue</b>: point (or offer your open palm) at a section as its ring closes — the chorus, the trombones and the tuba too</li>
+              <li><b>Close it into a fist</b>: the cut-off. It ends a fermata or the last chord</li>
+              <li>The card in the corner opposite the beat card shows what your free hand reads</li>
+            </ul>
+            <h3>Eyes &amp; face (with the camera)</h3>
+            <ul>
+              <li>Off until you choose it: <b>Cue with my eyes too</b> as the camera starts, <b>Settings</b>, or <kbd>E</kbd>. Podium then reads your face as well as your hands, on this computer</li>
+              <li><b>Look at a section</b> to cue it · <b>Shh</b> (lips pushed forward): a sudden piano</li>
+              <li><b>Eyebrows up</b> before the downbeat: they breathe in with you · <b>Smile</b>: sweeter, joined-up</li>
+              <li><b>Nod</b>: a beat when your baton hand is out of the picture (<kbd>N</kbd>: nods only)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Pause &amp; settings</h3>
+            <ul>
+              <li><kbd>P</kbd> or <kbd>Esc</kbd> <b>pauses</b> (so does leaving the tab): the music and the clock stop, and nothing counts against you. Resume with <kbd>P</kbd>, <kbd>Esc</kbd>, <kbd>Enter</kbd> or a raised open palm held a moment; or Restart, Settings, Help, Back to the programme. Leaving a concert under way asks first: it won't count</li>
+              <li><b>Settings</b> (the ⚙ on the menu, or the pause card): volume and the crowd, graphics quality, baton hand, camera, Lead, the rituals, captions, the ghost, eyes, less motion, seated</li>
+            </ul>
+            <h3>A concert night</h3>
+            <ul>
+              <li><b>The concert rituals</b> are off until you choose them (after your first concert, in Settings or the assists). With them on: the orchestra <b>tunes</b>; the concertmaster bows; you walk on (a beat, a click or <kbd>Enter</kbd> skips ahead)</li>
+              <li><b>The handshake</b>: offer your open palm to the concertmaster (or click, or <kbd>Enter</kbd>)</li>
+              <li><b>Hush the house</b>: raise both hands, or your eyebrows (or click, <kbd>Space</kbd>, <kbd>Enter</kbd>); then your downbeat</li>
+              <li>After the last chord, keep still: <b>the silence</b>. Then the <b>curtain call</b>: <kbd>B</kbd> or a nod to bow, <kbd>S</kbd> or a point stands the soloist, a number or a palm stands a section, <kbd>Enter</kbd> when you're done</li>
+            </ul>
+            <h3>The score and the coach</h3>
+            <ul>
+              <li>The strip along the bottom is the score: the next bars scroll to the line with your tempo; its marks are the gestures the music asks for. The card on the right shows the next one, and how</li>
+              <li>A gesture on time is <b>perfect</b>, a little off <b>good</b>; in a row they build a streak: <b>×2</b> at 4, <b>×3</b> at 8 (<b>Bravo!</b>), <b>×4</b> at 16</li>
+              <li>The score out of 100: your <b>tempo</b> is at least 40 %; <b>dynamics</b> and <b>gestures</b> share the rest, by how many the piece asks for (the results say tonight's split). Only what you conduct counts: autopilot earns nothing</li>
+            </ul>
+            <h3>Rehearsal &amp; practice</h3>
+            <ul>
+              <li>After a night the concertmaster suggests a spot: <b>Rehearse letter B</b> loops it. A fist (or <kbd>Esc</kbd>) stops the band; your downbeat goes again. Two clean passes and it's rehearsed</li>
+              <li><kbd>L</kbd> practises the bars you're in (again to stop) · <kbd>R</kbd> back to the start of the passage</li>
+            </ul>
+            <h3>Assists &amp; challenges (in the menu)</h3>
+            <ul>
+              <li><b>Steady Hands</b> ×0.5 (the band keeps the written tempo) · <b>Helping Hands</b> ×0.75 · <b>Big Beats</b> ×0.9 · <b>No Walk-outs</b> ×0.9 · <b>Slow Motion</b> ×0.7</li>
+              <li><b>No Coach</b> ×1.2 · <b>Stage Only</b> ×1.2 · <b>Gala House</b> ×1.3 · and <b>I'm seated</b>, captions, the concert rituals</li>
+            </ul>
+          </div>
+        </div>
+        <h3>Keys</h3>
+        <dl class="keys">
+          <dt><kbd>Space</kbd></dt><dd>tap a beat; hold it through the beat to glide (<kbd>↑</kbd> <kbd>↓</kbd> set its size: louder, softer)</dd>
+          <dt><kbd>Esc</kbd></dt><dd>pause; but where a cut-off is asked for (a fermata, the last chord, the lesson's cut-off) the cut-off; in a rehearsal it stops the band</dd>
+          <dt><kbd>Enter</kbd></dt><dd>ready the orchestra, start again after the end; skips the rituals' steps, ends the curtain call</dd>
+          <!-- v52 (look, cue keys): each section's own key in every piece (sections.ts CUE_KEYS) -->
+          <dt><kbd>1</kbd>–<kbd>9</kbd> <kbd>0</kbd></dt><dd>bring a section forward and cue it as it comes in (<kbd>⇧</kbd> hushes it), the same key in every piece: <kbd>1</kbd>–<kbd>5</kbd> the strings, <kbd>6</kbd> the woodwinds, <kbd>7</kbd> horns and trumpets, <kbd>8</kbd> trombones and tuba, <kbd>9</kbd> timpani and percussion, <kbd>0</kbd> the keyboard or the chorus (a family's key cues the one whose ring shows); <kbd>Tab</kbd> cues the section whose ring shows</dd>
+          <dt><kbd>B</kbd> <kbd>S</kbd></dt><dd>at the curtain call: bow · the soloist stands (otherwise <kbd>S</kbd> swaps the baton hand)</dd>
+          <dt><kbd>A</kbd></dt><dd>autopilot on or off</dd>
+          <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>R</kbd> <kbd>L</kbd></dt><dd>jump 4 bars · restart · practise these bars</dd>
+          <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>beat sensitivity</dd>
+          <dt><kbd>V</kbd> <kbd>X</kbd></dt><dd>the camera's left and right swapped · the speakers' (plays a check)</dd>
+          <dt><kbd>E</kbd> <kbd>G</kbd> <kbd>N</kbd></dt><dd>eyes on or off · calibrate your eyes · hands-free (nod to beat)</dd>
+          <dt><kbd>M</kbd> <kbd>W</kbd></dt><dd>mouse or webcam · hide or show the camera view</dd>
+          <dt><kbd>C</kbd> <kbd>Q</kbd> <kbd>F</kbd></dt><dd>camera view · quality · fullscreen</dd>
+          <dt><kbd>⇧</kbd> <kbd>Tab</kbd></dt><dd>reach the buttons on the stage: the lesson's Skip and Later, the practice bar's, the review's</dd>
+          <dt><kbd>P</kbd> <kbd>H</kbd></dt><dd>pause (its card: <kbd>R</kbd> restart, <kbd>,</kbd> settings, the way back to the programme) · this help</dd>
+        </dl>
+        <button class="go small" id="help-close">Back to the podium</button>
+      </div>
+    </div>
+
+    <div id="bravo" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="bravo-head rv-title">
+      <div class="bravo-card" tabindex="-1">
+        <div class="laurel"><img src="/AlterLab_Podium/play/art/laurel.png" alt="" onerror="this.remove()" /><div class="bravo" id="bravo-head">Bravo!</div></div>
+        <div id="bravo-body"></div>
+      </div>
+    </div>
+
+    <div id="boot-early" role="alertdialog" aria-modal="true" aria-labelledby="boot-early-h" hidden>
+      <div class="bf-card">
+        <div class="bf-k">Podium</div>
+        <h2 id="boot-early-h">The orchestra couldn't take the stage</h2>
+        <p>Part of the game didn't load. Reloading the page usually fixes it.</p>
+        <code></code>
+        <button type="button" onclick="location.reload()">Reload</button>
+      </div>
+    </div>
+
+    <!-- v58: the saves' mirror, before any of the game's modules reads a save (public/podium-sync.js) -->
+    <script src="/AlterLab_Podium/play/podium-sync.js"></script>
+  </body>
+</html>

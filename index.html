@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podium: conduct a toy orchestra with your hands</title>
+<meta name="description" content="Podium is a conducting game that plays in the browser. Your webcam follows your hands and a felt toy orchestra plays real scores at the tempo you beat. 89 pieces, six halls. No webcam? The mouse is a baton too.">
+<meta property="og:title" content="Podium: conduct a toy orchestra with your hands">
+<meta property="og:description" content="Your webcam follows your hands and the band plays at the tempo you beat. 89 pieces, six halls, in the browser. By AlterLab.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alterlab-ieu.github.io/AlterLab_Podium/">
+<meta property="og:image" content="https://alterlab-ieu.github.io/AlterLab_Podium/shots/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A felt conductor on the podium of a grand hall, a toy orchestra in front of him, and the word Podium.">
+<link rel="canonical" href="https://alterlab-ieu.github.io/AlterLab_Podium/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d1420">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fredoka-normal-latin-99d6c78e.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#hands">Skip to how it works</a>
+
+<header class="hero" id="top">
+  <nav class="bar" aria-label="Page">
+    <a class="lab" href="https://github.com/AlterLab-IEU">AlterLab</a>
+    <div class="links">
+      <a href="#hands">Your hands</a><a href="#view">The view</a><a href="#halls">Halls and film</a><a href="#programme">Programme</a><a href="#before">Before you play</a>
+      <a href="https://github.com/AlterLab-IEU/AlterLab_Podium">GitHub</a>
+    </div>
+  </nav>
+  <div class="bill">
+    <h1>Podium</h1>
+    <div class="pitch">
+      <p>Conduct a toy orchestra with your hands. Your webcam follows them, and the band plays real scores at the tempo you beat.</p>
+      <p class="go"><a class="btn" href="play/">Take the podium</a> <a class="watch" href="#halls" id="watch"><i aria-hidden="true"></i>Watch the film</a> <span>Free, in the browser. Best on a laptop, with a webcam or a mouse.</span></p>
+    </div>
+  </div>
+  <section class="stage" id="stage" aria-label="Try it: conduct sixteen bars of the Ode to Joy">
+    <video id="band" playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <i class="ring" id="ring" aria-hidden="true"></i>
+    <div class="card" id="card" data-state="wait">
+      <img src="art/beat.webp" width="96" height="96" alt="" id="hand">
+      <div>
+        <p class="k" id="k">Beethoven, Ode to Joy</p>
+        <h2 id="say">Give them a beat</h2>
+        <p id="sub"><span class="mouse">Click or press Space</span><span class="touch">Tap</span>, a bit faster than once a second. Keep going.</p>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <p class="keys"><button type="button" class="btn small" id="tap">Beat</button><a class="btn small" href="play/" id="more" hidden>Take the podium</a></p>
+        <p class="sr" id="tell" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</header>
+
+<main>
+<section class="paper" id="hands">
+  <div class="wrap">
+    <header class="sec"><h2>They read your hands</h2><p>Pick the hand that holds the baton. The lesson teaches one gesture at a time, at your own pace.</p></header>
+    <figure class="plate cam">
+      <video id="cam" muted loop playsinline preload="none" data-poster="film/hands.jpg" src="film/hands.mp4" width="1280" height="720" aria-label="The game in play. In the corner is its view of the webcam: a right hand beats time, a finger points and the trumpets come in, then a left palm rises and falls and the band gets louder and softer."></video>
+      <figcaption>The picture in the corner is what the webcam sees. The game finds 21 points on each hand and plays from those. (The person here is a 3D figure. The game read its hands the way it reads yours.) <button type="button" class="still" data-for="cam">Pause</button></figcaption>
+    </figure>
+    <div class="twohands">
+      <div>
+        <h3 class="lane">The baton hand</h3>
+        <ul class="gest">
+          <li><img src="art/beat.webp" width="132" height="132" alt=""><div><h4>Beat down</h4><p>Every bounce is one beat. Speed up and they speed up. Stop, and they slow onto the next beat and wait for you.</p></div></li>
+          <li><img src="art/accent.webp" width="132" height="132" alt=""><div><h4>Beat bigger</h4><p>One beat much bigger than the rest is an accent, and the band hits that chord hard. With the mouse, bigger beats are also louder.</p></div></li>
+          <li><img src="art/legato.webp" width="132" height="132" alt=""><div><h4>Glide, tap or strike</h4><p>They play the way you move: <i>legato</i>, <i>staccato</i> or <i>marcato</i>.</p></div></li>
+          <li><img src="art/hold.webp" width="132" height="132" alt=""><div><h4>Keep still</h4><p>At a fermata the whole band holds the chord for as long as you do.</p></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="lane">The other hand</h3>
+        <ul class="gest">
+          <li><img src="art/louder.webp" width="132" height="132" alt=""><div><h4>Raise an open palm</h4><p>The higher it goes, the louder they play. Lower it and they come down with you.</p></div></li>
+          <li><img src="art/cue.webp" width="132" height="132" alt=""><div><h4>Point at a section</h4><p>Do it just before they come in and that is their cue. Forget, and they come in unsure.</p></div></li>
+          <li><img src="art/cutoff.webp" width="132" height="132" alt=""><div><h4>Close your fist</h4><p>It ends the last chord, or lets go of a held one.</p></div></li>
+          <li><img src="art/setup-mouse.webp" width="132" height="132" alt=""><div><h4>No webcam?</h4><p>Flick the mouse down to beat, or tap Space. The number keys cue the sections. On a touch screen your finger is the baton.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="view">
+  <div class="wrap">
+    <header class="sec"><h2>The view from the podium</h2><p>The New World Symphony, in the Grand Hall, with a mouse for a baton.</p></header>
+    <figure class="plate">
+      <div class="marked"><img loading="lazy" src="shots/stage.jpg" width="1920" height="1080" alt="The game in play: the orchestra seen from the podium with a gloved hand and baton in front, the score ribbon along the bottom, the beat card at bottom right, a coach card at top right and the piece and house along the top.">
+        <b style="left:30%;top:91%">1</b><b style="left:81%;top:86%">2</b><b style="left:81.6%;top:3%">3</b><b style="left:25%;top:8.6%">4</b><b style="left:35.6%;top:8.6%">5</b></div>
+      <ol class="notes">
+        <li><h3>The score</h3><p>The next few seconds of music, moving at your speed, with every cue, hold and change marked before it comes.</p></li>
+        <li><h3>Your beat</h3><p>The pattern to draw, the score's tempo, and how near you are to it.</p></li>
+        <li><h3>The coach</h3><p>One thing at a time. This one wants short, light taps.</p></li>
+        <li><h3>How loud</h3><p>From <i>p</i> to <i>f</i>. It follows your palm or the size of your beats.</p></li>
+        <li><h3>The house</h3><p>The audience listens too. Win them over and they throw roses. Lose them and they bring tomatoes.</p></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<section class="dark" id="halls">
+  <div class="wrap">
+    <header class="sec"><h2>Six pieces, six halls</h2><p>The season has 50 concerts. It starts among folding chairs and a tea urn. This is the launch film: a piece in every hall, with the game's view of the webcam in its corner, and the whole programme at the end. Choose a hall to jump to it.</p></header>
+    <div class="cinema">
+      <video id="film" controls playsinline preload="none" data-poster="film/poster.jpg" width="1600" height="900" aria-label="The launch film: six pieces in six halls, played by two hands in front of a webcam"><source src="film/podium-launch.mp4" type="video/mp4"></video>
+      <ol class="hallist" id="hallist">
+        <li><button type="button" data-t="0" data-on="0-8.57"><img loading="lazy" src="film/t-village.jpg" width="128" height="72" alt=""><b>The Village Hall</b><span>Folding chairs, a tea urn and half the village. They'll clap for almost anything.</span><em>Beethoven's Fifth</em></button></li>
+        <li><button type="button" data-t="21" data-on="20.97-28.4"><img loading="lazy" src="film/t-pavilion.jpg" width="128" height="72" alt=""><b>The Summer Pavilion</b><span>Deckchairs on the lawn, lanterns in the trees, the doors open to the garden.</span><em>Eine kleine Nachtmusik</em></button></li>
+        <li><button type="button" data-t="28.4" data-on="28.4-33.13"><img loading="lazy" src="film/t-palace.jpg" width="128" height="72" alt=""><b>The Palace Ballroom</b><span>Candlelight, powdered wigs, and a prince who dozes in the slow bits.</span><em>Haydn's Surprise</em></button></li>
+        <li><button type="button" data-t="38.15" data-on="38.13-42.33"><img loading="lazy" src="film/t-opera.jpg" width="128" height="72" alt=""><b>The Opera House</b><span>Red velvet, gilded boxes, and a full house that knows its Mozart.</span><em>William Tell</em></button></li>
+        <li><button type="button" data-t="11.98" data-on="11.97-20.97 47.07-56.83"><img loading="lazy" src="film/t-grand.jpg" width="128" height="72" alt=""><b>The Grand Hall</b><span>The gala. Every seat sold, the organ lit, the critics in row one.</span><em>Ode to Joy</em></button></li>
+        <li><button type="button" data-t="33.15" data-on="33.13-38.13"><img loading="lazy" src="film/t-cathedral.jpg" width="128" height="72" alt=""><b>The Cathedral</b><span>Stone vaults, candles and a four-second echo. Nobody claps until the last chord has died away.</span><em>Dies irae</em></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="programme">
+  <div class="wrap">
+    <header class="sec"><h2>The programme</h2><p>89 pieces by 22 composers, played from real scores. Long ones are cut to a few minutes, and one is our own arrangement. Free play opens them all from the first day.</p></header>
+    <div class="levels" role="group" aria-label="Show" id="levels">
+      <button type="button" data-l="0" aria-pressed="true">Everything <em>89</em></button>
+      <button type="button" data-l="1" aria-pressed="false"><i class="dot l1"></i>Gentle <em>13</em></button>
+      <button type="button" data-l="2" aria-pressed="false"><i class="dot l2"></i>Lively <em>34</em></button>
+      <button type="button" data-l="3" aria-pressed="false"><i class="dot l3"></i>Stormy <em>42</em></button>
+    </div>
+    <div class="works" id="works"><noscript><p>The list needs JavaScript. It is also in the <a href="https://github.com/AlterLab-IEU/AlterLab_Podium#the-programme">README</a>.</p></noscript></div>
+    <p class="all" id="all"><button type="button">Show all composers</button></p>
+  </div>
+</section>
+
+<section class="paper review" id="after">
+  <div class="wrap">
+    <figure><img loading="lazy" src="shots/result.jpg" width="720" height="1020" alt="A result card: Not bad. The Mountain King, played with care. 40 out of 100, tempo 100, gestures 0 of 11, one rose. The concertmaster suggests rehearsing from the top."></figure>
+    <div>
+      <h2>The critic writes it up</h2>
+      <p>A script played this one, tapping Space in perfect time. Tempo, 100 out of 100. Gestures, none of eleven. The Gazette was polite about it.</p>
+      <p>After every concert you see where the points went, and the concertmaster picks the bars to take again.</p>
+    </div>
+  </div>
+</section>
+
+<section class="house" aria-label="A standing ovation">
+  <video id="ovation" muted loop playsinline preload="none" data-poster="halls/ovation.jpg" src="halls/ovation.mp4" aria-hidden="true" tabindex="-1"></video>
+  <div class="wrap"><h2>Or they won’t let you leave</h2><a class="btn" href="play/">Take the podium</a></div>
+  <button type="button" class="still" data-for="ovation">Pause</button>
+</section>
+
+<section class="paper" id="before">
+  <div class="wrap">
+    <header class="sec"><h2>Before you play</h2><p>No account, nothing to install.</p></header>
+    <div class="three">
+      <div><img src="art/setup-stand.webp" width="150" height="150" alt=""><h3>Room to move</h3><p>Chrome or Edge on a laptop or desktop is best. Firefox plays it too, but starts slower and follows your hands less closely. We have not tried Safari or a Mac yet, and a phone is small for thirty players. Put the screen where the webcam can see both hands, and stand back a little. Close other 3D programs: the hand tracker shares the graphics card with the orchestra.</p></div>
+      <div><img src="art/setup-camera.webp" width="150" height="150" alt=""><h3>Your camera stays yours</h3><p>The game reads your hands inside your browser: nothing is recorded or uploaded, and it asks before it turns the camera on. It reads your face only if you choose to cue with your eyes too.</p></div>
+      <div><img src="art/rose.webp" width="150" height="150" alt=""><h3>Your season is kept</h3><p>In this browser, on this computer. The first visit loads about 10 MB, the camera 11 more the first time you use it, and each piece brings its instruments. After that the game opens without the internet, and pieces you have played still work.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>AlterLab</b>, the creative technology lab of the Faculty of Communication, Izmir University of Economics.</p>
+    <p>More from the lab: <a href="https://alterlab-ieu.github.io/AlterLab_Cadenza/">Cadenza</a>, a piano learning game. <a href="https://alterlab-ieu.github.io/AlterLab_Dekupaj/">Dekupaj</a>, which takes a film or a song apart.</p>
+    <p class="dim">Scores from the Mutopia Project, OpenScore, PDMX and others. Instruments from VSCO 2 Community Edition, VCSL, the University of Iowa, Splendid Grand Piano and Sonatina Symphonic Orchestra. Every score, recording and licence is listed in the <a href="https://github.com/AlterLab-IEU/AlterLab_Podium/blob/main/CREDITS.md">credits</a>. Podium itself is free for non-commercial use, under <a href="https://github.com/AlterLab-IEU/AlterLab_Podium/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>.</p>
+  </div>
+</footer>
+<script src="programme.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
